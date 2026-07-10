@@ -75,12 +75,13 @@ src/main/resources
 - Java 17+
 - Maven
 - MySQL Server
+- IntelliJ IDEA (Recommended)
 
 ### Setup Steps
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/smartcart.git
+   git clone https://github.com/RituPatel05/smartcart.git
    cd smartcart
    ```
 
@@ -161,4 +162,5 @@ src/main/resources
 
 **Ritu Patel**
 - Email: ritupatel0276@gmail.com
+- GitHub: https://github.com/RituPatel05
 - LinkedIn: [linkedin.com/in/ritu-patel-767b82243](https://linkedin.com/in/ritu-patel-767b82243)
