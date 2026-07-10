@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCart - Shop Everything</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Category Strip -->
+<div class="category-strip">
+    <div class="container">
+        <div class="d-flex justify-content-start gap-4 overflow-auto">
+            <a th:each="cat : ${categories}"
+               th:href="@{/products(categoryId=${cat.id})}"
+               class="cat-item">
+                <div class="cat-icon">🛍️</div>
+                <div class="cat-name" th:text="${cat.name}"></div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <h1>Shop Smarter with SmartCart</h1>
+        <p>Best deals on Electronics, Fashion, Home Appliances & more</p>
+        <a th:href="@{/products}" class="btn btn-accent">Shop Now</a>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="section-header">
+        <h3>Featured Products</h3>
+        <a th:href="@{/products}">View All →</a>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-sm-6" th:each="product : ${featuredProducts}">
+            <div class="product-grid-card">
+
+                <a th:href="@{/products/view/{id}(id=${product.id})}" class="text-decoration-none">
+                    <div class="img-wrap">
+                        <img th:if="${product.imageUrl != null}" th:src="@{'/uploads/' + ${product.imageUrl}}" />
+                        <span th:if="${product.imageUrl == null}" class="text-muted small">No Image</span>
+                    </div>
+                </a>
+
+                <div class="card-body">
+                    <span class="category-tag" th:text="${product.subCategory.category.name}"></span>
+
+                    <a th:href="@{/products/view/{id}(id=${product.id})}" class="text-decoration-none">
+                        <div class="product-name" th:text="${product.name}"></div>
+                    </a>
+
+                    <div class="product-price" th:text="'&#8377; ' + ${product.price}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

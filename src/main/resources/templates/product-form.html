@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCart - Product Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="page-banner">
+    <div class="container"><h2>Product Form</h2></div>
+</div>
+
+<div class="container mb-5">
+    <div class="admin-form-card" style="max-width: 700px;">
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/products/save}" th:object="${product}" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+                <label class="form-label">Product Name</label>
+                <input type="text" th:field="*{name}" class="form-control" />
+                <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea th:field="*{description}" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" step="0.01" th:field="*{price}" class="form-control" />
+                <span th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Stock Quantity</label>
+                <input type="number" th:field="*{stockQuantity}" class="form-control" />
+                <span th:if="${#fields.hasErrors('stockQuantity')}" th:errors="*{stockQuantity}" class="text-danger small"></span>
+            </div>
+
+            <!-- Category Dropdown -->
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select id="categoryDropdown" class="form-control">
+                    <option value="">-- Select Category --</option>
+                    <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                </select>
+            </div>
+
+            <!-- SubCategory Dropdown (populated via JS) -->
+            <div class="mb-3">
+                <label class="form-label">SubCategory</label>
+                <select th:field="*{subCategory}" id="subCategoryDropdown" class="form-control">
+                    <option value="">-- Select Category First --</option>
+                </select>
+                <span th:if="${#fields.hasErrors('subCategory')}" th:errors="*{subCategory}" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Product Image</label>
+                <input type="file" name="imageFile" class="form-control" accept="image/*" />
+            </div>
+
+            <img th:if="${product.imageUrl != null}"
+                 th:src="@{'/uploads/' + ${product.imageUrl}}"
+                 width="150" class="mb-3 d-block rounded" />
+
+            <button type="submit" class="btn btn-accent">Save Product</button>
+            <a th:href="@{/products}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:inline="javascript">
+    const preSelectedCategoryId = /*[[${selectedCategoryId}]]*/ null;
+    const preSelectedSubCategoryId = /*[[${product.subCategory != null ? product.subCategory.id : null}]]*/ null;
+
+    const categoryDropdown = document.getElementById('categoryDropdown');
+    const subCategoryDropdown = document.getElementById('subCategoryDropdown');
+
+    function loadSubCategories(categoryId, selectSubCategoryId) {
+        if (!categoryId) {
+            subCategoryDropdown.innerHTML = '<option value="">-- Select Category First --</option>';
+            return;
+        }
+
+        fetch('/subcategories/by-category/' + categoryId)
+            .then(response => response.json())
+            .then(data => {
+                subCategoryDropdown.innerHTML = '<option value="">-- Select SubCategory --</option>';
+                data.forEach(sub => {
+                    const option = document.createElement('option');
+                    option.value = sub.id;
+                    option.textContent = sub.name;
+                    if (selectSubCategoryId && sub.id == selectSubCategoryId) {
+                        option.selected = true;
+                    }
+                    subCategoryDropdown.appendChild(option);
+                });
+            });
+    }
+
+    categoryDropdown.addEventListener('change', function () {
+        loadSubCategories(this.value, null);
+    });
+
+    // On page load: if editing, pre-select category and load its subcategories
+    window.addEventListener('DOMContentLoaded', function () {
+        if (preSelectedCategoryId) {
+            categoryDropdown.value = preSelectedCategoryId;
+            loadSubCategories(preSelectedCategoryId, preSelectedSubCategoryId);
+        }
+    });
+</script>
+
+</body>
+</html>

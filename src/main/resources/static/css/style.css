@@ -1,0 +1,442 @@
+/* ========== Google Font Import ========== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ========== CSS Variables (Design Tokens) ========== */
+:root {
+    --primary-color: #0F766E;
+    --primary-dark: #0B5A54;
+    --accent-color: #F97316;
+    --accent-dark: #DC5F0A;
+    --bg-color: #F8FAFC;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ========== Base Styles ========== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+}
+
+/* ========== Navbar ========== */
+.navbar-smartcart {
+    background-color: var(--primary-color);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-smartcart .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #ffffff !important;
+    letter-spacing: 0.5px;
+}
+
+.navbar-smartcart .nav-link {
+    color: #E2F1F0 !important;
+    font-weight: 500;
+}
+
+.navbar-smartcart .nav-link:hover {
+    color: var(--accent-color) !important;
+}
+
+/* ========== Buttons ========== */
+.btn-primary-custom {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    font-weight: 500;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: white;
+}
+
+.btn-accent {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+    font-weight: 500;
+}
+
+.btn-accent:hover {
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: white;
+}
+
+/* ========== Cards (for Product display) ========== */
+.product-card {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    background: white;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    height: 180px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.product-card .card-body {
+    padding: 1rem;
+}
+
+.product-price {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* ========== Tables (Admin views) ========== */
+.table-smartcart thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ========== Footer ========== */
+.footer-smartcart {
+    background-color: var(--text-dark);
+    color: #CBD5E1;
+    padding: 30px 0;
+    margin-top: 60px;
+}
+
+.footer-smartcart a {
+    color: #CBD5E1;
+    text-decoration: none;
+}
+
+.footer-smartcart a:hover {
+    color: var(--accent-color);
+}
+
+/* ========== Section Headings ========== */
+.section-title {
+    font-weight: 600;
+    color: var(--text-dark);
+    border-left: 4px solid var(--accent-color);
+    padding-left: 12px;
+    margin-bottom: 1.5rem;
+}
+/* ========== Auth Pages (Login/Register) ========== */
+.auth-wrapper {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0F766E 0%, #134E4A 100%);
+}
+
+.auth-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card h2 {
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+}
+
+.auth-card .subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.auth-card .form-control {
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+}
+
+.auth-card .btn-accent {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+}
+
+.auth-switch-link {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+}
+
+/* ========== Page Header Banner ========== */
+.page-banner {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.page-banner h2 {
+    font-weight: 700;
+    margin: 0;
+}
+
+/* ========== Product Grid (Customer View) ========== */
+.product-grid-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+    background: white;
+}
+
+.product-grid-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.product-grid-card .img-wrap {
+    height: 200px;
+    background: #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-grid-card .img-wrap img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.product-grid-card .card-body {
+    padding: 1rem 1.1rem;
+}
+
+.product-grid-card .product-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+    min-height: 2.4rem;
+}
+
+.product-grid-card .category-tag {
+    font-size: 0.75rem;
+    color: var(--primary-color);
+    background: #E6F4F2;
+    padding: 2px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.stock-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.stock-in { color: #16A34A; }
+.stock-low { color: #F97316; }
+.stock-out { color: #DC2626; }
+
+/* ========== Search Bar ========== */
+.search-bar-wrap .form-control {
+    border-radius: 8px 0 0 8px;
+}
+.search-bar-wrap .btn {
+    border-radius: 0 8px 8px 0;
+}
+
+/* ========== Pagination ========== */
+.pagination .page-link {
+    color: var(--primary-color);
+    border-color: var(--border-color);
+}
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* ========== Admin Form Card ========== */
+.admin-form-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.admin-form-card .form-label {
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.admin-form-card .form-control,
+.admin-form-card select {
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+}
+
+/* ========== Admin Table Wrapper ========== */
+.admin-table-wrap {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    padding: 1.2rem;
+    overflow-x: auto;
+}
+
+.table-smartcart td, .table-smartcart th {
+    vertical-align: middle;
+}
+
+.thumb-img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ========== Category Strip (Home Page) ========== */
+.category-strip {
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.category-strip .cat-item {
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: transform 0.15s ease;
+}
+
+.category-strip .cat-item:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.category-strip .cat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 1.6rem;
+    border: 2px solid transparent;
+}
+
+.category-strip .cat-item:hover .cat-icon {
+    border-color: var(--primary-color);
+}
+
+.category-strip .cat-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ========== Hero Banner ========== */
+.hero-banner {
+    background: linear-gradient(135deg, #0F766E 0%, #134E4A 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-banner h1 {
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-banner p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+/* ========== Section Header with "View All" ========== */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem 0 1.2rem;
+}
+
+.section-header h3 {
+    font-weight: 600;
+    margin: 0;
+}
+
+.section-header a {
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+/* ========== Dashboard Stat Cards ========== */
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+}
+
+.stat-card .stat-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.stat-card .stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.icon-teal { background: #E6F4F2; color: var(--primary-color); }
+.icon-orange { background: #FFF1E6; color: var(--accent-color); }
+.icon-blue { background: #E7F0FE; color: #2563EB; }
+.icon-green { background: #E7F9EF; color: #16A34A; }
+.icon-red { background: #FDE8E8; color: #DC2626; }
